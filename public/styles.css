@@ -185,6 +185,17 @@ a.tag:hover{color:var(--paper-2);filter:brightness(1.1)}
 .event dd{margin:0}
 .event .btn{align-self:flex-start}
 .embed{margin:var(--space-8) 0}
+.prose .episode{clear:both;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--space-6);align-items:center}
+.episode-thumb{display:block;position:relative;border:2px solid var(--ink);transform:rotate(-1.5deg);transition:transform .2s var(--ease)}
+.episode-thumb:hover{transform:rotate(0)}
+.episode-thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.episode-play{position:absolute;left:var(--space-3);bottom:var(--space-3);display:grid;place-items:center;width:48px;height:48px;background:var(--red);color:var(--paper-2);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:1.1rem;padding-left:.15em}
+.episode-thumb:hover .episode-play{background:var(--red-ink)}
+.episode-body{display:flex;flex-direction:column;gap:var(--space-2);align-items:flex-start}
+.episode-body p{margin:0}
+.episode .track-artist{line-height:1.4}
+.episode .btn{margin-top:var(--space-3)}
+@media (max-width:640px){.prose .episode{grid-template-columns:1fr}}
 .related{padding-bottom:var(--space-16)}
 
 /* About */

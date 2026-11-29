@@ -1,0 +1,23 @@
+---
+// Usage: <Episode url="https://www.youtube.com/watch?v=..." show="Show name" title="Episode title" />
+// Optional: kicker="Watch the episode", via="Watch on YouTube", thumb="/img/custom.jpg"
+const { url, show, title, kicker = 'Watch the episode', via = 'Watch on YouTube', thumb } = Astro.props;
+const id = url.match(/(?:youtu\.be\/|[?&]v=|\/(?:live|embed|shorts)\/)([\w-]{11})/)?.[1];
+const href = id ? `https://www.youtube.com/watch?v=${id}` : url;
+const img = thumb ?? (id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : undefined);
+---
+<aside class="card episode">
+  {img && (
+    <a class="episode-thumb taped" href={href} target="_blank" rel="noopener" aria-label={`${via}: ${title}`}>
+      <img src={img} alt="" loading="lazy" width="1280" height="720" />
+      <span class="episode-play" aria-hidden="true">▶</span>
+    </a>
+  )}
+  <div class="episode-body">
+    <span class="card-kicker">{kicker}</span>
+    {show && <span class="track-artist">{show}</span>}
+    <strong class="card-title">{title}</strong>
+    <slot />
+    <a class="btn" href={href} target="_blank" rel="noopener">{via} ↗</a>
+  </div>
+</aside>
