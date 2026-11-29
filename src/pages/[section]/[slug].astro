@@ -11,6 +11,7 @@ import BookCard from '../../components/BookCard.astro';
 import WhereToWatch from '../../components/WhereToWatch.astro';
 import EventCard from '../../components/EventCard.astro';
 import Spotify from '../../components/Spotify.astro';
+import Episode from '../../components/Episode.astro';
 import { render } from 'astro:content';
 import { sections, site } from '../../site.config';
 import { rel, fmtDate } from '../../lib/rel';
@@ -24,7 +25,7 @@ const { Content } = await render(post);
 const s = sections.find((x) => x.slug === post.data.section)!;
 const p = Astro.url.pathname;
 const related = (await allPosts()).filter((x) => x.id !== post.id && !x.data.sample).slice(0, 3);
-const components = { Track, PullQuote, Note, Poem, Photo, BookCard, WhereToWatch, EventCard, Spotify };
+const components = { Track, PullQuote, Note, Poem, Photo, BookCard, WhereToWatch, EventCard, Spotify, Episode };
 ---
 <Base title={post.data.title} description={post.data.dek} active={s.slug}>
   <article class="article">
